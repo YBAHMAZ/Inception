@@ -1,0 +1,16 @@
+FROM debian:bookworm
+
+RUN apt-get update && apt install nginx openssl -y && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir /etc/nginx/ssl && \
+	openssl req -x509 -nodes -days 365 \
+	-newkey rsa:2048 \
+	-keyout /etc/nginx/ssl/private.key \
+	-out /etc/nginx/ssl/certificate.crt \
+	-subj "/CN=ybahmaz.42.fr"
+
+COPY conf/nginx.conf /etc/nginx/nginx.conf
+
+CMD ["nginx", "-g", "daemon off;"]
+
+
