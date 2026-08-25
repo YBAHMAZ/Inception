@@ -1,7 +1,7 @@
 services:
   mariadb:
     build: ./requirements/mariadb/.
-    image: mariadb-image
+    image: mariadb:1337
     container_name: mariadb-container
     expose:
       - "3306"
@@ -9,28 +9,42 @@ services:
       - connect
     env_file:
       - ./.env
-    volumes:
-      - /home/ybahmaz/data/db:/var/lib/mysql
+    # volumes:
+    #   - db-data:/var/lib/mysql
   wordpress:
     build: ./requirements/wordpress/.
-    image: wordpress-image
+    image: wordpress:1337
     container_name: wordpress-container
     networks:
       - connect
-    volumes:
-      - /home/ybahmaz/data/wp:/var/www/html/wordpress
+    # volumes:
+    #   - wp-data:/var/www/html/wordpress
   nginx:
     build: ./requirements/nginx/.
-    image: nginx-image
+    image: nginx:1337
     container_name: nginx-container
     ports:
       - "443:443"
-    volumes:
-      - /home/ybahmaz/data/wp:/var/www/html/wordpress
+    # volumes:
+    #   - wp-data:/var/www/html/wordpress
     networks:
       - connect
     depends_on:
       - wordpress
+
+volumes:
+  db-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/ybahmaz/data/db
+  wp-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/ybahmaz/data/wp
 
 networks:
   connect:
