@@ -1,28 +1,28 @@
-DB_DATA = /home/ybahmaz/data/db
+DB_DIR = /home/ybahmaz/data/db
 
-WP_DATA = /home/ybahmaz/data/wp
+WP_DIR = /home/ybahmaz/data/wp
 
-DATA = /home/ybahmaz/data/
+DATA_DIR = /home/ybahmaz/data/
 
 IMAGES = nginx:1337 mariadb:1337 wordpress:1337
 
-YML_FILE = ./srcs/docker-compose.yml
+COMPOSE = docker compose -f ./srcs/docker-compose.yml
 
 all: create up
 
 create:
-	mkdir -p $(DB_DATA) $(WP_DATA)
+	mkdir -p $(DB_DIR) $(WP_DIR)
 
 up:
-	docker compose -f $(YML_FILE) up -d
+	$(COMPOSE) up -d
 
 down:
-	docker compose -f $(YML_FILE) down
+	$(COMPOSE) down
 
 clean: down
 
-fclean: clean
-	docker rmi $(IMAGES)
-	rm -rf $(DATA)
+fclean:
+	$(COMPOSE) down --rmi all -v
+	rm -rf $(DATA_DIR)
 
 re: fclean all
