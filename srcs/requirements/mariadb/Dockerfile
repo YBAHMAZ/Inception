@@ -7,7 +7,6 @@ RUN apt-get update && \
 RUN mkdir -p /run/mysqld && \
 	chown -R mysql:mysql /run/mysqld
 
-# CMD ["mysqld", "--user=mysql"]
 COPY tools/add_user.sh /add_user.sh
 
 RUN chmod +x /add_user.sh
