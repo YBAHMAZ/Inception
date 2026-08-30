@@ -37,13 +37,12 @@ services:
       - connect
     depends_on:
       - wordpress
+      - adminer
     restart: always
   adminer:
-    build: ./requirements/adminer/.
+    build: ./requirements/bonus/adminer/.
     image: adminer:1337
     container_name: adminer-container
-    ports:
-      - "2005:2005"
     networks:
       - connect
     depends_on:
