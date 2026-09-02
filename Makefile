@@ -14,7 +14,7 @@ create:
 	mkdir -p $(DB_DIR) $(WP_DIR)
 
 up:
-	$(COMPOSE) up -d
+	$(COMPOSE) up -d --build
 
 down:
 	$(COMPOSE) down
