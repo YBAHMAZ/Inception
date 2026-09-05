@@ -4,13 +4,9 @@ RUN apt-get update && \
 	apt-get install nginx openssl -y && \
 	rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p /etc/nginx/ssl && \
-	openssl req -x509 -nodes -days 365 \
-	-newkey rsa:2048 \
-	-keyout /etc/nginx/ssl/private.key \
-	-out /etc/nginx/ssl/certificate.crt \
-	-subj "/CN=ybahmaz.42.fr"
-
 COPY conf/nginx.conf /etc/nginx/nginx.conf
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY --chmod=755 ./tools/script.sh /script.sh
+
+ENTRYPOINT [ "/script.sh" ]
+# CMD ["nginx", "-g", "daemon off;"]

@@ -4,7 +4,7 @@ RUN apt-get update && \
 	apt-get install php8.2-fpm php8.2-mysql curl mariadb-client -y && \
 	rm -rf /var/lib/apt/lists/*
 
-RUN sed -i 's|^listen = .*|listen = 9000|' /etc/php/8.2/fpm/pool.d/www.conf
+# RUN sed -i 's|^listen = .*|listen = 9000|' /etc/php/8.2/fpm/pool.d/www.conf
 
 WORKDIR /var/www/html
 
@@ -16,8 +16,8 @@ RUN curl -fsSLO https://wordpress.org/latest.tar.gz && \
 	chmod +x wp-cli.phar && \
 	mv wp-cli.phar /usr/local/bin/wp
 
-COPY ./tools/init.sh /init.sh
+COPY --chmod=755 ./tools/init.sh /init.sh
 
-RUN chmod +x /init.sh
+# RUN chmod +x /init.sh
 
 ENTRYPOINT [ "/init.sh" ]

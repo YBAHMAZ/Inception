@@ -29,8 +29,10 @@ services:
     build: ./requirements/nginx/.
     image: nginx:1337
     container_name: nginx-container
+    env_file:
+      - ./.env
     ports:
-      - "443:443"
+      - "${NGINX_PORT}:${NGINX_PORT}"
     volumes:
       - wp-data:/var/www/html/wordpress
     networks:

@@ -2,19 +2,17 @@
 
 set -e
 
-if [ -z $MARIADB_HOST ] || \
-	[ -z $MARIADB_USER ] || \
-	[ -z $MARIADB_PASSWORD ] || \
-	[ -z $DB_NAME ] || \
-	[ -z $URL ] || \
-	[ -z $ADMIN_USER ] || \
-	[ -z $ADMIN_PSSWD ] || \
-	[ -z $USER_LOGIN ] || \
-	[ -z $MARIADB_PORT ] || \
-	[ -z $USER_PSSWD ];
+if [ -z $MARIADB_HOST ] || [ -z $MARIADB_USER ] || \
+	[ -z $MARIADB_PASSWORD ] || [ -z $DB_NAME ] || \
+	[ -z $URL ] || [ -z $ADMIN_USER ] || \
+	[ -z $ADMIN_PSSWD ] || [ -z $USER_LOGIN ] || \
+	[ -z $USER_PSSWD ] || [ -z $MARIADB_PORT ] || \
+	[ -z $NGINX_PORT ] || [ -z $WP_PORT ];
 then
 	echo "Variables are unset or empty string" && exit 1
 fi
+
+sed -i "s|^listen = .*|listen = ${WP_PORT}|" /etc/php/8.2/fpm/pool.d/www.conf
 
 until mariadb \
     -h "$MARIADB_HOST" \
@@ -37,7 +35,7 @@ if [ ! -f /var/www/html/wordpress/wp-config.php ]; then
 fi
 
 wp core install \
-	--url=$URL \
+	--url="$URL:$NGINX_PORT" \
 	--title="Inception Project" \
 	--admin_user=$ADMIN_USER \
 	--admin_password=$ADMIN_PSSWD \

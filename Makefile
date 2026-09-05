@@ -13,7 +13,7 @@ all: create up
 create:
 	mkdir -p $(DB_DIR) $(WP_DIR)
 
-up:
+up: create
 	$(COMPOSE) up -d --build
 
 down:
