@@ -11,7 +11,7 @@ then
 fi
 
 if [ ! -d "/var/lib/mysql/${DB_NAME}" ]; then
-    # mariadb-install-db --user=mysql --datadir=/var/lib/mysql
+    mariadb-install-db --user=mysql --datadir=/var/lib/mysql
 
     mysqld --user=mysql --skip-networking &
 
