@@ -50,6 +50,13 @@ services:
     depends_on:
     - mariadb
     restart: always
+  website:
+    build: ./requirements/bonus/website/.
+    image: website:1337
+    container_name: website-container
+    ports:
+      - "5500:80"
+    restart: always
 
 volumes:
   db-data:
