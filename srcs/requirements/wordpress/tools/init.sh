@@ -2,12 +2,12 @@
 
 set -e
 
-if [ -z $MARIADB_HOST ] || [ -z $MARIADB_USER ] || \
-	[ -z $MARIADB_PASSWORD ] || [ -z $DB_NAME ] || \
-	[ -z $URL ] || [ -z $ADMIN_USER ] || \
-	[ -z $ADMIN_PSSWD ] || [ -z $USER_LOGIN ] || \
-	[ -z $USER_PSSWD ] || [ -z $MARIADB_PORT ] || \
-	[ -z $NGINX_PORT ] || [ -z $WP_PORT ];
+if [ -z "$MARIADB_HOST" ] || [ -z "$MARIADB_USER" ] || \
+	[ -z "$MARIADB_PASSWORD" ] || [ -z "$DB_NAME" ] || \
+	[ -z "$URL" ] || [ -z "$ADMIN_USER" ] || \
+	[ -z "$ADMIN_PSSWD" ] || [ -z "$USER_LOGIN" ] || \
+	[ -z "$USER_PSSWD" ] || [ -z "$MARIADB_PORT" ] || \
+	[ -z "$NGINX_PORT" ] || [ -z "$WP_PORT" ];
 then
 	echo "Variables are unset or empty string" && exit 1
 fi
@@ -26,10 +26,10 @@ done
 
 if [ ! -f /var/www/html/wordpress/wp-config.php ]; then
 	wp config create \
-		--dbname=$DB_NAME \
-		--dbuser=$MARIADB_USER \
-		--dbpass=$MARIADB_PASSWORD \
-		--dbhost=$MARIADB_HOST \
+		--dbname="$DB_NAME" \
+		--dbuser="$MARIADB_USER" \
+		--dbpass="$MARIADB_PASSWORD" \
+		--dbhost="$MARIADB_HOST":"$MARIADB_PORT" \
 		--path="/var/www/html/wordpress" \
 		--allow-root
 fi
