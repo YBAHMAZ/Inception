@@ -9,6 +9,4 @@ RUN mkdir -p /run/mysqld && \
 
 COPY --chmod=755 tools/add_user.sh /add_user.sh
 
-# RUN chmod +x /add_user.sh
-
 ENTRYPOINT ["/add_user.sh"]

@@ -3,8 +3,6 @@ services:
     build: ./requirements/mariadb/.
     image: mariadb:1337
     container_name: mariadb-container
-    # expose:
-    #   - "3306"
     networks:
       - connect
     env_file:
