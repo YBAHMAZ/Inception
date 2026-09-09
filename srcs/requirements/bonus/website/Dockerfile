@@ -8,7 +8,7 @@ RUN mkdir -p /var/www/html/website
 
 WORKDIR /var/www/html/website
 
-COPY conf/nginx.conf /etc/nginx/nginx.conf
+COPY conf/nginx.conf /etc/nginx/conf.d/nginx.conf
 
 COPY index.html index.html
 

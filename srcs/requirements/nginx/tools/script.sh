@@ -2,6 +2,8 @@
 
 set -e
 
+CONFIG=/etc/nginx/conf.d/nginx.conf
+
 if [ -z $NGINX_PORT ] || [ -z $WP_PORT ]; then
 	echo "Variables are unset or empty string" && exit 1
 fi
@@ -13,12 +15,12 @@ openssl req -x509 -nodes -days 365 \
     -out /etc/nginx/ssl/certificate.crt \
     -subj "/CN=ybahmaz.42.fr:$NGINX_PORT"
 
-if ! grep -q "listen $NGINX_PORT" /etc/nginx/nginx.conf; then
-    sed -i "s|listen [0-9]*|listen $NGINX_PORT|" /etc/nginx/nginx.conf
+if ! grep -q "listen $NGINX_PORT" $CONFIG; then
+    sed -i "s|listen [0-9]*|listen $NGINX_PORT|" $CONFIG
 fi
 
-if ! grep -q "fastcgi_pass wordpress:$WP_PORT" /etc/nginx/nginx.conf; then
-    sed -i "s|fastcgi_pass wordpress:[0-9]*|fastcgi_pass wordpress:$WP_PORT|" /etc/nginx/nginx.conf
+if ! grep -q "fastcgi_pass wordpress:$WP_PORT" $CONFIG; then
+    sed -i "s|fastcgi_pass wordpress:[0-9]*|fastcgi_pass wordpress:$WP_PORT|" $CONFIG
 fi
 
 exec nginx -g "daemon off;"
