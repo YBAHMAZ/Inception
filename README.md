@@ -75,7 +75,10 @@ Docker is a platform that lets you package an application together with everythi
 .
 ├── Makefile
 ├── README.md
+├── USER_DOC.md
+├── DEV_DOC.md
 └── srcs
+    ├── .env
     ├── docker-compose.yml
     └── requirements
         ├── bonus
@@ -102,7 +105,7 @@ Docker is a platform that lets you package an application together with everythi
                 └── init.sh
 ```
 
-### Main design choices:
+### Main Design Choices:
 
 * Custom-built images: every Dockerfile starts from a minimal base image `debian:bookworm` and installs only what's strictly needed
 * One service per container: `NGINX`, `WordPress/PHP-FPM`, and `MariaDB` each run in isolated
@@ -111,11 +114,35 @@ Docker is a platform that lets you package an application together with everythi
 
 ### Virtual Machines vs Docker
 
-|                       | Virtual Machines                                                   | Docker |
-|-----------------------|---------------------------------------------------------------------|--------|
-| Virtualization level  | Hardware-level — each VM runs a full guest OS with its own kernel | OS-level — containers share the host kernel |
-| Resource usage        | Heavy (GBs of RAM/disk per VM)                                     | Lightweight (MBs, shares host resources) |
-| Boot time             | Minutes                                                            | Seconds |
-| Isolation             | Very strong (separate kernel = stronger security boundary)        | Weaker (shared kernel = smaller isolation boundary) |
-| Portability           | Less portable, larger images to move around                       | Highly portable, images are small and fast to distribute |
-| Use case fit          | Running different OS types, strong isolation needs                | Running many lightweight, isolated services efficiently |
+* **Virtual Machines:**
+
+    - Hardware-level, each VM runs a full guest OS with its own kernel
+    - Heavy (GBs of RAM/disk per VM)
+    - Very strong (separate kernel = stronger security boundary)
+    - Less portable, larger images to move around
+    - Running different OS types, strong isolation needs
+
+* **Docker:**
+    - OS-level, containers share the host kernel
+    - Lightweight (MBs, shares host resources)
+    - Weaker (shared kernel = smaller isolation boundary)
+    - Highly portable, images are small and fast to distribute
+    - Running many lightweight, isolated services efficiently
+
+### Secrtes vs Environment Variables:
+
+* Environment variables are used for non-sensitive configuration data
+* Secrets are reserved for highly sensitive data that must be hidden and encrypted
+
+### Docker Network vs Host Network:
+
+* **Docker Network (default bridge network):**
+    - The container gets its own virtual network interface, private IP address, and routing table
+    - Containers are isolated from the host
+* **Host Network:**
+    - The container uses the exact same IP address, network interfaces, and ports as the host machine
+    - The container can see and interact with all network traffic on the host, and port conflicts happen easily
+
+### Docker Volumes vs Bind Mounts:
+* Docker volumes: managed by Docker, stored under `/var/lib/docker/volumes/`
+* Bind Mounts: Any path on the host filesystem, specified manually
