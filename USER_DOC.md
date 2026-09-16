@@ -78,10 +78,18 @@ https://ybahmaz.42.fr/wp-admin
 
 # Locate and manage credentials:
 
-To set passwords, add these variables to `.env`:
+To set variables, add these variables to `.env`:
+- `DB_NAME`: name of database
+- `MARIADB_USER`: name of the database user
+- `MARIADB_HOST`: host of mariadb
+- `ADMIN_USER`: name of wordpress admin user
+- `USER_LOGIN`: name of wordpress normal user
+- `MARIADB_PORT`: port of mariadb
+- `NGINX_PORT`: port of nginx
+- `WP_PORT`: port of wordpress
 - `MARIADB_PASSWORD`: password of the database
-- `ADMIN_PSSWD`: password of Wordpress admin
-- `USER_PSSWD`: password of Wordpress normal user
+- `ADMIN_PSSWD`: password of wordpress admin user
+- `USER_PSSWD`: password of wordpress normal user
 - `ROOT_PSSWD`: password of root
 
 <br>
