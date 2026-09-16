@@ -1,8 +1,7 @@
 FROM debian:bookworm
 
 RUN apt-get update && \
-	apt-get install nginx openssl -y && \
-	rm -rf /var/lib/apt/lists/*
+	apt-get install nginx openssl -y
 
 COPY conf/nginx.conf /etc/nginx/conf.d/nginx.conf
 

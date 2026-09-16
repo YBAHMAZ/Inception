@@ -3,7 +3,6 @@
 - `DB_NAME`: name of database
 - `MARIADB_USER`: name of the database user
 - `MARIADB_HOST`: host of mariadb
-- `URL`: <!--! Delete -->
 - `ADMIN_USER`: name of wordpress admin user
 - `USER_LOGIN`: name of wordpress normal user
 - `MARIADB_PORT`: port of mariadb

@@ -1,8 +1,7 @@
 FROM debian:bookworm
 
 RUN apt-get update && \
-	apt-get install nginx -y && \
-	rm -rf /var/lib/apt/lists/*
+	apt-get install nginx -y
     
 RUN mkdir -p /var/www/html/website
 

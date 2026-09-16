@@ -19,10 +19,11 @@ up: create
 down:
 	$(COMPOSE) down
 
-clean: down
-
-fclean:
+clean:
 	$(COMPOSE) down --rmi all -v
-	rm -rf $(DATA_DIR)
+	sudo rm -rf $(DATA_DIR)
+
+fclean: clean
+	docker system prune -f
 
 re: fclean all
